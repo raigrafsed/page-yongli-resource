@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>永利 · 知识库入口介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f7f8;
+            color: #1c2d33;
+            line-height: 1.6;
+            padding: 24px 16px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 1080px;
+            width: 100%;
+        }
+
+        /* 标题区与导航感 */
+        .hero {
+            margin-bottom: 40px;
+            padding: 32px 20px;
+            background: linear-gradient(145deg, #d9eeef 0%, #c2e2e6 100%);
+            border-radius: 32px 16px 32px 16px;
+            box-shadow: 0 6px 18px rgba(30, 80, 90, 0.08);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: rgba(49, 130, 141, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #124a52;
+            margin-bottom: 8px;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #2b5e68;
+            background: rgba(255, 255, 255, 0.55);
+            display: inline-block;
+            padding: 2px 18px 4px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            max-width: 640px;
+            color: #1f4c55;
+            font-size: 1.02rem;
+            margin-top: 6px;
+        }
+
+        /* 说明区 + 提示区 —— 两列卡网 */
+        .grid-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 2px 12px rgba(32, 100, 110, 0.06);
+            border: 1px solid #dae9ec;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(44, 130, 140, 0.08);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #115964;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h3 i {
+            font-style: normal;
+            background: #aad0d6;
+            color: #09434c;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .card ul, .card p {
+            font-size: 0.96rem;
+            color: #1a414a;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 6px 0 6px 28px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%233a8b98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>') left center no-repeat;
+            background-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .card .label-tip {
+            display: inline-block;
+            background: #cae3e8;
+            color: #09434c;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 2px 12px;
+            border-radius: 30px;
+            margin-top: 10px;
+        }
+
+        .card .link-embed {
+            margin-top: 14px;
+        }
+
+        .card .link-embed a {
+            color: #166a78;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #99c1c9;
+            transition: border-color 0.15s;
+        }
+
+        .card .link-embed a:hover {
+            border-bottom-color: #09434c;
+        }
+
+        /* 相关信息区 — 网格卡片 */
+        .info-section {
+            margin: 40px 0 36px;
+        }
+
+        .info-section h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0b4954;
+            margin-bottom: 20px;
+            padding-left: 8px;
+            border-left: 6px solid #4f9eab;
+            padding-left: 16px;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 16px 16px;
+            border: 1px solid #d5e3e6;
+            box-shadow: 0 2px 8px rgba(34, 100, 110, 0.04);
+            transition: all 0.15s;
+        }
+
+        .info-item:hover {
+            border-color: #82b7c1;
+            background: #f7fdfe;
+        }
+
+        .info-item .num {
+            font-size: 0.8rem;
+            color: #5d8e98;
+            letter-spacing: 0.3px;
+        }
+
+        .info-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #115964;
+            margin: 4px 0 8px;
+        }
+
+        .info-item p {
+            font-size: 0.9rem;
+            color: #1c4d57;
+        }
+
+        .info-item a {
+            color: #166a78;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* FAQ 摘要 + 提示区 */
+        .faq-summary {
+            background: #e2f1f3;
+            border-radius: 24px;
+            padding: 28px 24px;
+            margin: 20px 0 10px;
+            border-left: 6px solid #32818e;
+        }
+
+        .faq-summary h4 {
+            font-size: 1.1rem;
+            color: #0a3b43;
+            margin-bottom: 12px;
+        }
+
+        .faq-summary .q {
+            font-weight: 500;
+            color: #125560;
+            margin: 14px 0 4px;
+        }
+
+        .faq-summary .a {
+            color: #1f555f;
+            margin-left: 12px;
+            padding-left: 8px;
+            border-left: 2px solid #7fb4be;
+        }
+
+        .faq-summary .a a {
+            color: #0e5563;
+            text-decoration: none;
+            border-bottom: 1px dashed #6faab6;
+        }
+
+        .faq-summary .a a:hover {
+            border-bottom-style: solid;
+        }
+
+        .footnote {
+            margin-top: 48px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #4a7d87;
+            border-top: 1px solid #cfe2e6;
+            padding-top: 28px;
+        }
+
+        .footnote a {
+            color: #136570;
+            text-decoration: none;
+            border-bottom: 1px solid #aacbd3;
+        }
+
+        .footnote a:hover {
+            border-color: #0b4d59;
+        }
+
+        /* 响应式 */
+        @media (max-width: 680px) {
+            body {
+                padding: 16px 12px 40px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .grid-split {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+
+            .info-item {
+                padding: 14px 12px;
+            }
+
+            .faq-summary {
+                padding: 20px 16px;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 区：快速识别用途 -->
+    <div class="hero">
+        <h1>永利 · 知识库</h1>
+        <span class="sub">目录式入口 · 内容聚合</span>
+        <p>如果你正在寻找一个能系统性获取信息、理解平台用途的起点——这里整理了围绕 <a href="https://page-yongli.com" style="color:#0e4b56; text-decoration: underline; text-underline-offset: 3px; font-weight: 500;">永利</a> 相关的内容索引与说明。不再迷失在碎片链接中，用结构化的方式浏览。</p>
+    </div>
+
+    <!-- 双列：说明区 + 提示区 -->
+    <div class="grid-split">
+
+        <!-- 说明区：网站定位与特点 -->
+        <div class="card">
+            <h3><i>▸</i> 说明区 · 定位</h3>
+            <p><strong>永利</strong> 是一个围绕特定主题组织的信息节点，旨在提供清晰、可查阅的内容框架。当前页面聚合了以下模块：</p>
+            <ul>
+                <li>背景与用途概要</li>
+                <li>场景分类与目录引导</li>
+                <li>常见问题快速摘要</li>
+                <li>相关资源索引</li>
+            </ul>
+            <div class="link-embed">
+                <span>📌 从 <a href="https://page-yongli.com">永利</a> 开始，逐步了解内容脉络。</span>
+            </div>
+        </div>
+
+        <!-- 提示区：使用情境 / 注意事项 -->
+        <div class="card">
+            <h3><i>ⓘ</i> 提示区</h3>
+            <p>本页面为知识库式入口，内容方向偏重信息分类与快速查阅。建议按以下方式使用：</p>
+            <ul>
+                <li>先阅读说明区，建立整体认知</li>
+                <li>浏览下方相关信息卡片</li>
+                <li>若需要更深度的内容，可参考FAQ摘要</li>
+            </ul>
+            <div class="label-tip">💡 目录结构会持续更新</div>
+            <div style="margin-top: 12px; font-size: 0.93rem; background: #e9f3f5; padding: 8px 14px; border-radius: 40px;">
+                <span>🔗 直接前往 <a href="https://page-yongli.com" style="font-weight:600;">永利</a> 查阅完整页面。</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 相关信息区：网格卡片 -->
+    <div class="info-section">
+        <h2>相关信息区</h2>
+        <div class="info-cards">
+
+            <div class="info-item">
+                <div class="num">01</div>
+                <h4>内容类型</h4>
+                <p>文章、参考列表、专题说明，以结构化方式组织在 <a href="https://page-yongli.com">永利</a> 页面中。</p>
+            </div>
+
+            <div class="info-item">
+                <div class="num">02</div>
+                <h4>适用场景</h4>
+                <p>信息检索、快速了解平台范围、查阅索引。适合希望系统性浏览的用户。</p>
+            </div>
+
+            <div class="info-item">
+                <div class="num">03</div>
+                <h4>导航特点</h4>
+                <p>分类卡片 + 内联链接，减少页面跳转成本。所有入口均保持指向 <strong>永利</strong>。</p>
+            </div>
+
+            <div class="info-item">
+                <div class="num">04</div>
+                <h4>更新频率</h4>
+                <p>根据内容整理节奏不定期补充模块。当前版本侧重知识库形态，后续可能扩展。</p>
+            </div>
+
+            <div class="info-item">
+                <div class="num">05</div>
+                <h4>语言与区域</h4>
+                <p>内容以中文为主，兼顾通用表述。所有链接均指向 <a href="https://page-yongli.com">永利</a> 主站。</p>
+            </div>
+
+            <div class="info-item">
+                <div class="num">06</div>
+                <h4>反馈方式</h4>
+                <p>页面内未设独立表单，可通过主站相关渠道沟通（详情请参阅 <a href="https://page-yongli.com">永利</a> 页面底部信息）。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 + 提示区  （额外提示风格） -->
+    <div class="faq-summary">
+        <h4>❓ 常见问题摘要</h4>
+
+        <div class="q">Q：这个页面是做什么的？</div>
+        <div class="a">A：作为入口介绍页，帮你快速了解 <a href="https://page-yongli.com">永利</a> 所提供的内容类别与组织方式，相当于一份精简的目录说明。</div>
+
+        <div class="q">Q：如何找到具体文章或资源？</div>
+        <div class="a">A：直接访问 <a href="https://page-yongli.com">永利</a>，即可看到完整页面内容。当前页面仅展示框架性摘要。</div>
+
+        <div class="q">Q：信息会不会过时？</div>
+        <div class="a">A：摘要随主站内容调整，但具体细节以主站 <a href="https://page-yongli.com">永利</a> 为准。建议定期浏览。</div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footnote">
+        <p>基于知识库入口式布局 · 蓝绿点缀 · 卡片网格 · 移动端友好</p>
+        <p style="margin-top: 6px;">导航起点：<a href="https://page-yongli.com">永利</a> — 直接查阅完整内容</p>
+    </div>
+
+</div>
+</body>
+</html>
